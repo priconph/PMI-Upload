@@ -1,7 +1,7 @@
 @php
     session_start();
     $layout = 'layouts.layout';
-
+    
 @endphp
 
 @section('title', 'Upload')
@@ -21,6 +21,11 @@
     }
     .image-hover-container:hover .image-hover-overlay {
         opacity: 1 !important;
+    }
+
+    .bg-skyblue {
+        background-color: #87CEEB; /* Standard sky blue */
+        color: #000000; /* Optional: ensures text is readable against the bright background */
     }
 </style>
     <div class="p-4">
@@ -552,8 +557,8 @@
                     },
                     { 
                         "data": "upload", 
-                        "defaultContent": "-",
-                        "className": "text-center"
+                        "defaultContent": "-", 
+                        "className": "text-center bg-info" 
                     }
                 ]
             });

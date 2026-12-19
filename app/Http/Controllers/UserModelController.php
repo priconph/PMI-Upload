@@ -97,42 +97,42 @@ class UserModelController extends Controller
                 })
                 ->addColumn('ALL', function ($row) {
                     $empNo = e($row->EmpNo);
-$version = time(); // Cache-busting timestamp
+                    $version = time(); // Cache-busting timestamp
 
-// Local RapidX path check
-$rapidxBasePath = base_path('/../RapidX_E-Signature/' . $empNo);
-$rapidxExists = is_file($rapidxBasePath . '.png') || is_file($rapidxBasePath . '.PNG');
+                    // Local RapidX path check
+                    $rapidxBasePath = base_path('/../RapidX_E-Signature/' . $empNo);
+                    $rapidxExists = is_file($rapidxBasePath . '.png') || is_file($rapidxBasePath . '.PNG');
 
-// Primary PNG and uppercase PNG fallbacks
-$systemoneUrl = 'http://systemone/hris/esignature/' . $empNo . '.png?v=' . $version;
-$systemoneFallback = 'http://systemone/hris/esignature/' . $empNo . '.PNG?v=' . $version;
+                    // Primary PNG and uppercase PNG fallbacks
+                    $systemoneUrl = 'http://systemone/hris/esignature/' . $empNo . '.png?v=' . $version;
+                    $systemoneFallback = 'http://systemone/hris/esignature/' . $empNo . '.PNG?v=' . $version;
 
-$rapidUrl = 'http://rapid/ACDCS/e_signatures/' . $empNo . '.png?v=' . $version;
-$rapidFallback = 'http://rapid/ACDCS/e_signatures/' . $empNo . '.PNG?v=' . $version;
+                    $rapidUrl = 'http://rapid/ACDCS/e_signatures/' . $empNo . '.png?v=' . $version;
+                    $rapidFallback = 'http://rapid/ACDCS/e_signatures/' . $empNo . '.PNG?v=' . $version;
 
-// Unique IDs gamit ang empNo
-$sysOneBadgeId = 'badge-systemone-' . $empNo;
-$rapidBadgeId  = 'badge-rapid-' . $empNo;
+                    // Unique IDs gamit ang empNo
+                    $sysOneBadgeId = 'badge-systemone-' . $empNo;
+                    $rapidBadgeId  = 'badge-rapid-' . $empNo;
 
-return '
-<div class="esign-badge-group d-flex flex-column align-items-start" data-empno="' . $empNo . '">
-    <!-- System One Badge & Probe -->
-    <div class="my-1 d-inline-block position-relative">
-        <span id="' . $sysOneBadgeId . '" class="badge bg-secondary text-white p-2" style="font-size: 12px; min-width: 100px; display: inline-block; text-align: center;">System One</span>
-        <img src="' . $systemoneUrl . '" data-fallback="' . $systemoneFallback . '" class="d-none" onload="handleBadgeSuccess(this, \'' . $sysOneBadgeId . '\')" onerror="handleSignatureBadgeError(this, \'' . $sysOneBadgeId . '\')" />
-    </div>
+                    return '
+                    <div class="esign-badge-group d-flex flex-column align-items-start" data-empno="' . $empNo . '">
+                        <!-- System One Badge & Probe -->
+                        <div class="my-1 d-inline-block position-relative">
+                            <span id="' . $sysOneBadgeId . '" class="badge bg-secondary text-white p-2" style="font-size: 12px; min-width: 100px; display: inline-block; text-align: center;">System One</span>
+                            <img src="' . $systemoneUrl . '" data-fallback="' . $systemoneFallback . '" class="d-none" onload="handleBadgeSuccess(this, \'' . $sysOneBadgeId . '\')" onerror="handleSignatureBadgeError(this, \'' . $sysOneBadgeId . '\')" />
+                        </div>
 
-    <!-- Rapid Badge & Probe -->
-    <div class="my-1 d-inline-block position-relative">
-        <span id="' . $rapidBadgeId . '" class="badge bg-secondary text-white p-2" style="font-size: 12px; min-width: 100px; display: inline-block; text-align: center;">Rapid</span>
-        <img src="' . $rapidUrl . '" data-fallback="' . $rapidFallback . '" class="d-none" onload="handleBadgeSuccess(this, \'' . $rapidBadgeId . '\')" onerror="handleSignatureBadgeError(this, \'' . $rapidBadgeId . '\')" />
-    </div>
+                        <!-- Rapid Badge & Probe -->
+                        <div class="my-1 d-inline-block position-relative">
+                            <span id="' . $rapidBadgeId . '" class="badge bg-secondary text-white p-2" style="font-size: 12px; min-width: 100px; display: inline-block; text-align: center;">Rapid</span>
+                            <img src="' . $rapidUrl . '" data-fallback="' . $rapidFallback . '" class="d-none" onload="handleBadgeSuccess(this, \'' . $rapidBadgeId . '\')" onerror="handleSignatureBadgeError(this, \'' . $rapidBadgeId . '\')" />
+                        </div>
 
-    <!-- RapidX Badge (Local) -->
-    <div class="my-1 d-inline-block">
-        <span class="badge ' . ($rapidxExists ? 'bg-success' : 'bg-danger') . ' text-white p-2" style="font-size: 12px; min-width: 100px; display: inline-block; text-align: center;">RapidX</span>
-    </div>
-</div>';
+                        <!-- RapidX Badge (Local) -->
+                        <div class="my-1 d-inline-block">
+                            <span class="badge ' . ($rapidxExists ? 'bg-success' : 'bg-danger') . ' text-white p-2" style="font-size: 12px; min-width: 100px; display: inline-block; text-align: center;">RapidX</span>
+                        </div>
+                    </div>';
                 })
                 ->addColumn('upload', function ($row) {
 
